@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
-import { homeHref, playHref } from "@/lib/site";
+import { downloadAppHref, playHref } from "@/lib/site";
 import { InstallCta } from "@/components/InstallCta";
 
 const fadeUp = {
@@ -85,7 +85,7 @@ export function HomePage() {
                     Pieces you can read at a glance, timers that feel fair, UX
                     that stays out of your way — so tactics stay loud.
                   </p>
-                  <InstallCta installHref={homeHref} variant="hero" />
+                  <InstallCta installHref={downloadAppHref} variant="hero" />
                 </div>
               </div>
             </motion.div>
@@ -188,7 +188,7 @@ export function HomePage() {
                 and fewer draws that drag.” — beta-style feedback we hear often.
               </p>
               <div className="mt-10">
-                <InstallCta installHref={homeHref} variant="card" />
+                <InstallCta installHref={downloadAppHref} variant="card" />
               </div>
             </motion.div>
           </div>

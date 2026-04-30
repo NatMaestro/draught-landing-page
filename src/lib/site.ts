@@ -6,6 +6,9 @@ export const playAppUrl = (
 export const playHref = `${playAppUrl}/play`;
 export const homeHref = `${playAppUrl}/home`;
 
+/** Opens the web game with a cue to scroll to Install on that page (marketing “Download”). */
+export const downloadAppHref = `${playAppUrl}/home?install=1`;
+
 export const adsenseClient = import.meta.env.VITE_ADSENSE_CLIENT ?? "";
 export const adsenseSlots = {
   blogSidebar: import.meta.env.VITE_ADSENSE_BLOG_SIDEBAR ?? "",
