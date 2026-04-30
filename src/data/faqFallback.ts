@@ -13,7 +13,7 @@ export const faqFallbackItems: FaqItem[] = [
   },
   {
     q: "How do installs work on phones?",
-    a: "Supported browsers offer “Install app” or “Add to Home Screen.” iOS prefers Safari → Share → Add to Home Screen.",
+    a: "On Android (Chrome and most Chromium browsers) you get a native-style Install sheet when conditions are met—same install flow browsers use for other PWAs. Apple’s Safari doesn’t expose that sheet for websites; staying in the browser or a future App Store build are the options there.",
   },
   {
     q: "What ruleset is this?",

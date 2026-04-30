@@ -7,24 +7,8 @@ type Props = {
 };
 
 export function InstallCta({ installHref, variant = "card" }: Props) {
-  const {
-    canPrompt,
-    isStandalone,
-    isIos,
-    promptInstall,
-    dismissLocal,
-    locallyDismissed,
-  } = useInstallPrompt();
+  const { canPrompt, isStandalone, promptInstall } = useInstallPrompt();
   const [busy, setBusy] = useState(false);
-
-  if (isStandalone) {
-    return (
-      <p className="text-sm text-cream/70">
-        You&apos;re playing in standalone mode — great. Jump back anytime from
-        your home screen.
-      </p>
-    );
-  }
 
   const wrap =
     variant === "hero"
@@ -49,32 +33,15 @@ export function InstallCta({ installHref, variant = "card" }: Props) {
     }
   }
 
-  const showDismissTip = variant === "hero" && !locallyDismissed;
-
-  return (
-    <div className={wrap}>
-      <p className={titleClass}>Play like an app — one tap.</p>
-      <p className={subClass}>
-        Add Draught to your app launcher for a full mobile game experience. The install
-        prompt usually appears on the game page once PWA is enabled there; this
-        site is your front door — we still link you straight to play.
-      </p>
-
-      <div className="mt-6">
-        {canPrompt ? (
-          <button
-            type="button"
-            disabled={busy}
-            onClick={handleInstall}
-            className={`w-full rounded-full px-6 py-3 text-sm font-semibold transition disabled:opacity-60 sm:w-auto ${
-              variant === "hero"
-                ? "bg-amber-bright text-ink hover:bg-cream shadow-glow"
-                : "bg-ink text-cream hover:bg-ink-soft"
-            }`}
-          >
-            {busy ? "Opening install..." : "Download app"}
-          </button>
-        ) : (
+  if (isStandalone) {
+    return (
+      <div className={wrap}>
+        <p className={titleClass}>Playing in app mode.</p>
+        <p className={subClass}>
+          You&apos;re already in an installed-style window—the game link below is handy if you
+          want another tab open.
+        </p>
+        <div className="mt-6">
           <a
             href={installHref}
             className={`inline-block w-full rounded-full px-6 py-3 text-center text-sm font-semibold transition sm:w-auto ${
@@ -83,36 +50,47 @@ export function InstallCta({ installHref, variant = "card" }: Props) {
                 : "bg-ink text-cream hover:bg-ink-soft"
             }`}
           >
-            Download app
+            Open Draught
           </a>
-        )}
+        </div>
       </div>
+    );
+  }
 
-      <div className={`mt-4 flex flex-wrap items-center gap-2 text-xs ${variant === "hero" ? "text-cream/75" : "text-ink/70"}`}>
-        <span className={`rounded-full px-3 py-1 ${variant === "hero" ? "bg-white/10" : "bg-sand"}`}>🤖 Android</span>
-        <span className={`rounded-full px-3 py-1 ${variant === "hero" ? "bg-white/10" : "bg-sand"}`}>📱 iPhone</span>
-        <span className={`rounded-full px-3 py-1 ${variant === "hero" ? "bg-white/10" : "bg-sand"}`}>💊 iPad</span>
-        <span className={`rounded-full px-3 py-1 ${variant === "hero" ? "bg-white/10" : "bg-sand"}`}>🌐 Chrome</span>
-        <span className={`rounded-full px-3 py-1 ${variant === "hero" ? "bg-white/10" : "bg-sand"}`}>🧭 Safari</span>
-      </div>
+  return (
+    <div className={wrap}>
+      <p className={titleClass}>Play on mobile</p>
+      <p className={subClass}>
+        Opens the Draught web app — on phones with Chrome-style install support you get a real Install
+        sheet, same idea as downloading from an app store.
+      </p>
 
-      {!canPrompt && !isIos ? (
-        <p className={`mt-4 text-xs ${variant === "hero" ? "text-cream/50" : "text-ink/50"}`}>
-          On Android / desktop Chrome you&apos;ll typically use the ⋮ menu →
-          Install app while viewing the live game once the manifest &
-          service worker ship. Opening the link above jumps you right there.
-        </p>
-      ) : null}
-
-      {variant === "hero" && showDismissTip ? (
-        <button
-          type="button"
-          className="mt-6 text-xs text-cream/40 underline underline-offset-2 hover:text-cream/60"
-          onClick={dismissLocal}
+      <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
+        <a
+          href={installHref}
+          className={`inline-flex w-full items-center justify-center rounded-full px-6 py-3 text-center text-sm font-semibold transition sm:w-auto ${
+            variant === "hero"
+              ? "bg-amber-bright text-ink hover:bg-cream shadow-glow"
+              : "bg-ink text-cream hover:bg-ink-soft"
+          }`}
         >
-          Don&apos;t show install tips this session
-        </button>
-      ) : null}
+          Open Draught
+        </a>
+        {canPrompt ? (
+          <button
+            type="button"
+            disabled={busy}
+            onClick={() => void handleInstall()}
+            className={`inline-flex w-full items-center justify-center rounded-full border px-6 py-3 text-sm font-semibold transition disabled:opacity-60 sm:w-auto ${
+              variant === "hero"
+                ? "border-cream/50 text-cream hover:bg-white/10"
+                : "border-ink/20 text-ink hover:bg-ink/5"
+            }`}
+          >
+            {busy ? "Working…" : "Install"}
+          </button>
+        ) : null}
+      </div>
     </div>
   );
 }

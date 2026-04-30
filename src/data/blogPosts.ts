@@ -18,17 +18,17 @@ export const blogPosts: BlogPost[] = [
   },
   {
     slug: "install-on-your-phone",
-    title: "Install Draught on your phone (add to home screen)",
+    title: "Installing Draught on Android (PWAs Chrome gives you)",
     date: "2026-03-18",
     readTime: "3 min read",
     excerpt:
-      "Get the game one tap away: install prompts on Android/Chrome, and how to add to Home Screen on iPhone and iPad.",
+      "Where Chrome exposes a proper Install sheet and what that means versus loading the site in Safari on iPhones.",
     featured: false,
     paragraphs: [
-      "You do not need an app store download to play like a native app. Modern browsers can pin Draught to your home screen so it opens full screen, feels fast, and stays a tap away.",
-      "On many Android phones with Chrome, you will see an Install or Add to Home screen option after you open the game. Accept it once and the icon sits next to your other games.",
-      "On iPhone or iPad, open the game in Safari, tap the Share button, then Add to Home Screen. Name it Draught and confirm. Launch from the icon for a standalone, distraction-light experience.",
-      "Installing also helps if you jump between quick games during the day — the shortcut beats hunting through tabs. Pair it with notifications only if we add them later; until then, your home-screen icon is the clean signal to play one more crisp game.",
+      "Draught is built as a PWA — the same packaging model many games use outside the big app stores. On Android phones with Chromium-based browsers that support installs, Chrome will surface an Install or Add-to launcher flow backed by manifest + offline shell. That behaves like grabbing an app listing: confirmation dialog, launcher icon, and the app separated from tabs.",
+      "Exactly when the banner or menu entry appears is up to Chrome’s installability signals (HTTPS, icons, manifest, service worker lifecycle). Keeping the stable game URL pinned in bookmarks is OK while you wait; the install UX is additive once the browser is happy.",
+      "On iPhones, Safari historically does not offer that same programmatic install banner for arbitrary sites—we don’t bury you in workaround steps anymore. Playing in Safari works; a future native build would be where iOS gets parity with Chrome’s install sheet.",
+      "Bottom line for players: Android users should expect a familiar Install flow once they open the hosted game on Chrome. Everyone else taps through to play in-browser until we publish store packages if demand says we should.",
     ],
   },
   {
